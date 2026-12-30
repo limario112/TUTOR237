@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-navy-50 text-navy-900 font-sans antialiased;
+    overscroll-behavior-y: none;
+  }
+  .dark body {
+    @apply bg-navy-950 text-navy-100;
+  }
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold-400 px-5 py-3 text-sm font-semibold text-navy-950 shadow-sm transition-all hover:bg-gold-500 hover:shadow-glow active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy-800 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-navy-700 active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-navy-200 px-5 py-3 text-sm font-semibold text-navy-800 transition-all hover:border-navy-400 active:scale-95 dark:border-navy-700 dark:text-navy-100 dark:hover:border-navy-400;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium text-navy-700 transition-colors hover:bg-navy-100 dark:text-navy-200 dark:hover:bg-navy-800;
+  }
+  .card {
+    @apply rounded-2xl bg-white shadow-card dark:bg-navy-900 dark:border dark:border-navy-800;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-navy-200 bg-white px-4 py-3 text-sm text-navy-900 placeholder-navy-400 transition-all focus:border-navy-500 focus:ring-2 focus:ring-navy-500/20 outline-none dark:border-navy-700 dark:bg-navy-900 dark:text-navy-100 dark:placeholder-navy-500;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+  .badge-verified {
+    @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300;
+  }
+  .badge-gold {
+    @apply bg-gold-100 text-gold-700 dark:bg-gold-900/40 dark:text-gold-300;
+  }
+  .badge-navy {
+    @apply bg-navy-100 text-navy-700 dark:bg-navy-800 dark:text-navy-200;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .glass {
+    @apply bg-white/80 backdrop-blur-lg dark:bg-navy-950/80;
+  }
+}
